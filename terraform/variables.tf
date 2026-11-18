@@ -25,7 +25,7 @@ variable "digitalocean_ssh_keyname" {
 variable "docker_image" {
   type = string
   # default = "registry.digitalocean.com/chrisesharp/foundryvtt:12.343.0"
-  default = "felddy/foundryvtt:13.351.0"
+  default = "felddy/foundryvtt:14.370.0"
 }
 
 variable "domain_name" {
