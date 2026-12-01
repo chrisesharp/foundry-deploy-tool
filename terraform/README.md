@@ -230,3 +230,19 @@ Update `var.docker_image` in [`variables.tf`](variables.tf) to use the custom im
 | [`backup-vol.sh`](backup-vol.sh) | Backs up Foundry data and refreshes `letsencrypt.tgz` from running droplet |
 | [`build.sh`](build.sh) | Docker image build script |
 | [`letsencrypt.tgz`](letsencrypt.tgz) | Bundled Let's Encrypt certs (seeded on every deploy — keep this fresh) |
+
+
+## Digital Ocean Token scopes
+
+Recommended custom scopes
+
+- Droplet: droplet:create, droplet:read, droplet:delete. Add droplet:update if you want to be able to change a droplet in place later.
+- SSH key: ssh_key:read.
+- Domain and records: domain:read, domain:create, domain:update, domain:delete.
+- Supporting reads: actions:read, image:read, regions:read, sizes:read.
+The create scopes cover terraform apply and the delete scopes cover terraform destroy (./delete.sh).
+- Registry: registry:*
+- VPC: vpc:read
+
+### Notes
+Where the token goes: put it in ../.env as DO_KEY. install.sh exports it as TF_VAR_do_token.
